@@ -1,0 +1,20 @@
+.wrangler/
+web/.wrangler/
+.env
+.env.*
+!.env.example
+*.local
+node_modules/
+.DS_Store
+# Personal library data and media never belong in the public repository
+library.json
+small-music-library-playlist-*.json
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.wav
+*.ogg
+*.opus
+# Local research notes containing third-party unofficial-source references
+docs/TOOL-RESEARCH.md

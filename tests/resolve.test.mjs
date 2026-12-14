@@ -1,0 +1,28 @@
+import assert from 'assert';
+import {resolveUrl, allowedUrl, parsePageMeta} from '../web/functions/api/_resolve-core.js';
+const R=(status,location,body='')=>new Response(body||null,{status,headers:location?{location}:{}});
+let calls=[];
+const mock=async(url,init)=>{calls.push([url,init.method||'GET',init.headers]);
+ if(url.includes('/evil')) return R(302,'https://127.0.0.1/admin');
+ if(url.includes('b23.tv')) return R(302,'https://www.bilibili.com/video/BV1xx411c7mD');
+ if(url.includes('163cn.tv')) return R(302,'https://music.163.com/song?id=123456');
+ if(url.includes('spotify.link')) return R(302,'https://open.spotify.com/track/abc123');
+ if(url.includes('/oembed')) return new Response(JSON.stringify({title:'Song',author_name:'Singer'}),{status:200});
+ return R(200);};
+let r=await resolveUrl('https://b23.tv/abc',mock); assert.equal(r.ok,true); assert.match(r.finalUrl,/BV1xx411c7mD/);
+r=await resolveUrl('https://163cn.tv/abc',mock); assert.match(r.finalUrl,/id=123456/);
+r=await resolveUrl('https://spotify.link/abc',mock); assert.equal(r.title,'Song'); assert.equal(r.author,'Singer');
+assert.equal(allowedUrl('https://127.0.0.1/'),null);
+assert.equal(allowedUrl('https://b23.tv.evil.com/'),null);
+assert.equal(allowedUrl('https://user:pass@b23.tv/'),null);
+assert.equal(allowedUrl('https://b23.tv:8443/'),null);
+r=await resolveUrl('https://b23.tv/evil',mock); assert.equal(r.ok,false); assert.equal(r.error,'redirect_outside_allowlist');
+assert.ok(calls.every(([, ,h])=>!h.Cookie&&!h.cookie));
+let n=0; r=await resolveUrl('https://b23.tv/x',async()=>{n++;return R(412)});
+assert.equal(r.error,'platform_blocked'); assert.equal(n,1); // blocks are never retried
+console.log('resolve tests: all passed');
+let meta=parsePageMeta('<title>热汤未凉_歌词_温亦辰的歌曲_下载-汽水音乐</title><meta property="og:image" content="https://x.example/c.jpg">','www.douyin.com');
+assert.equal(meta.title,'热汤未凉'); assert.equal(meta.author,'温亦辰'); assert.ok(meta.cover);
+meta=parsePageMeta('<title>Never Gonna Give You Up_Rick Astley_高音质在线试听_酷狗音乐</title>','kugou.com');
+assert.equal(meta.author,'Rick Astley');
+console.log('meta tests: all passed');

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>楪祈的小音乐库</title>
+<meta name="description" content="贴链接、点歌，就在这里听。">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#6e1423">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--wine:#6e1423;--wine2:#9b2340;--pink:#f2b8c6;--bg:#171114;--card:#24181d;--line:#3d2831;--text:#f7edf0;--muted:#c9aeb7;--ok:#8fd6a5;--warn:#f0c27a}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#4a1624 0,transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+main{max-width:880px;margin:0 auto;padding:28px 16px 60px}
+header{padding:10px 2px 18px}h1{margin:0;font-size:30px;letter-spacing:.04em}h1 span{color:var(--pink)}
+.sub{color:var(--muted);margin-top:8px;line-height:1.6}
+.card{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 12px 36px #0005}
+label{font-size:13px;color:var(--muted);display:block;margin:0 0 6px}
+input[type=url],input[type=text],input[type=search]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#160f12;color:var(--text);font-size:16px;outline:none}
+input:focus{border-color:var(--wine2)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.row .shrink{flex:0 0 auto}
+button{border:0;border-radius:12px;padding:12px 18px;font-size:15px;cursor:pointer;background:#38222b;color:var(--text)}
+button.primary{background:linear-gradient(135deg,var(--wine2),var(--wine));font-weight:700}
+button:active{transform:translateY(1px)}
+.hint{font-size:13px;color:var(--muted);line-height:1.7;margin-top:10px}
+#msg{min-height:22px;font-size:14px;margin-top:8px}#msg.err{color:var(--warn)}#msg.ok{color:var(--ok)}
+#nowTitle{font-size:19px;font-weight:700;margin:2px 0 4px}#nowMeta{color:var(--muted);font-size:13px;line-height:1.6}
+#stage{margin-top:12px;border-radius:14px;overflow:hidden;background:#100a0d;min-height:92px;display:flex;align-items:center;justify-content:center}
+#stage iframe{width:100%;border:0;display:block}
+#stage .empty{width:100%;color:var(--muted);padding:24px 18px;text-align:center;line-height:1.7}
+#stage .empty .findbtn{margin:14px 0 10px}
+audio{width:100%;margin:18px 14px}
+.controls{display:flex;gap:10px;margin-top:12px}.controls button{flex:1}
+.track{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:13px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.track:last-child{border-bottom:0}.track.active{background:#331a23;border-radius:12px}
+.badge{flex:0 0 auto;font-size:12px;padding:4px 8px;border-radius:999px;background:#3a202a;color:var(--pink)}
+.badge.off{color:var(--warn)}
+.tinfo{flex:1;min-width:0}.ttitle{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnote{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.del{flex:0 0 auto;padding:8px 10px;background:transparent;color:var(--muted)}
+a{color:var(--pink)}
+.cover{flex:0 0 auto;width:52px;height:52px;border-radius:10px;object-fit:cover;background:#33202a}
+.group{margin:16px 0 2px;font-size:14px;font-weight:700;color:var(--pink)}
+.group .bad{color:var(--warn);font-weight:400;font-size:12px}
+.ext{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ext a{font-size:13px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+.addbtn{flex:0 0 auto;padding:9px 13px;font-size:13px}
+.findbtn{display:block;width:100%;flex:1 0 100%;min-height:50px;padding:13px 18px;font-size:17px;line-height:1.2;border:2px solid var(--pink);box-shadow:0 6px 18px #0006}
+.editor{flex:1 0 100%;display:grid;gap:8px;margin-top:6px;text-align:left}
+.version{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+@media(max-width:560px){h1{font-size:26px}.row{flex-direction:column}.row .shrink{width:100%}}
+</style>
+</head>
+<body><main>
+<header>
+<h1><span>楪祈</span>的小音乐库</h1>
+<div class="sub">贴链接，点歌，就在这里听，不用跳来跳去。</div>
+</header>
+
+<section class="card" id="installCard">
+<div class="group" style="margin-top:0">一键分享收藏</div>
+<div class="hint" style="margin-top:4px">用 Android Chrome 打开本站，点下面按钮（或浏览器菜单「安装应用 / 添加到主屏幕」）装好后，在 B站等 App 里点分享，分享列表里就会有「小音乐库」。选它，歌自动进歌单并在这里播放，不用复制粘贴。B站、网易云等短链接会自动展开解析；实在展开不了才存为待处理。</div>
+<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<button class="primary" id="install" hidden>安装小音乐库</button>
+<span class="hint" id="installState" style="margin:0"></span>
+</div>
+<div class="hint">桌面浏览器：把这个链接拖到书签栏，在 B站等视频页点一下就收藏到这里 —— <a id="bookmarklet" href="#">♪ 收藏到小音乐库</a></div>
+</section>
+
+<section class="card">
+<label for="q">搜索歌名或歌手（聚合 Apple Music / Deezer / Internet Archive / MusicBrainz）</label>
+<div class="row">
+<div><input id="q" type="search" placeholder="比如：晴天 周杰伦，或者 邓丽君"></div>
+<button class="primary shrink" id="go">搜索</button>
+</div>
+<div id="smsg" class="hint"></div>
+<div id="results"></div>
+<div id="extlinks"></div>
+<div class="hint">商业平台没有给第三方完整音源：Apple 未登录、Deezer 都是 30 秒试听，MusicBrainz 只有资料，Internet Archive 用官方播放器。B站、网易云、QQ音乐没有可公开调用的官方搜索接口，我只能给你一键去那边搜的链接；搜到后把链接贴到下面，B站和网易云就能在这里直接听。</div>
+</section>
+
+<section class="card">
+<label for="link">歌曲链接</label>
+<input id="link" type="url" inputmode="url" placeholder="完整链接或短链接都可以：b23.tv / 163cn.tv / youtu.be…">
+<div style="height:10px"></div>
+<div class="row">
+<div><label for="title">歌名（可不填）</label><input id="title" type="text" placeholder="比如：你喜欢的那首歌"></div>
+<button class="primary shrink" id="add" style="align-self:end">加入并播放</button>
+</div>
+<div id="msg"></div>
+<div class="hint">QQ音乐、酷狗、酷我、汽水的短链和完整链接都会解析歌名歌手；它们没有官方内嵌播放器，加入后，歌单里这首歌下面会出现一整行大按钮「🔎 找可播」，点它自动匹配可播来源。也可以导入你手机或电脑里的音频文件。</div>
+<div style="margin-top:12px"><label for="files">导入本地音频（只保存在这个浏览器）</label><input id="files" type="file" accept="audio/*" multiple></div>
+</section>
+
+<section class="card" id="player">
+<div id="nowTitle">还没有播放</div><div id="nowMeta">加入一首歌，我陪你听。</div>
+<div id="stage"><div class="empty">♪</div></div>
+<div class="controls"><button id="prev">上一首</button><button id="next">下一首</button></div>
+</section>
+
+<section class="card">
+<label for="search">搜索歌单</label><input id="search" type="search" placeholder="歌名或平台">
+<div id="list" style="margin-top:8px"></div>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+<button id="exportPlaylist" type="button">导出歌单备份</button>
+<label for="importPlaylist" style="margin:0;padding:12px 18px;border-radius:12px;background:#38222b;color:var(--text);font-size:15px;cursor:pointer">导入歌单备份</label>
+<input id="importPlaylist" type="file" accept="application/json,.json" hidden>
+</div>
+<div class="hint">歌单只存在这个浏览器里。导出一个备份文件，换手机或清了浏览器数据也能导回来。本地导入的音频文件本身不在备份里，要另外保留原文件。</div>
+</section>
+<div class="hint" style="text-align:center">平台歌曲使用各平台官方嵌入播放器；本地文件只存在当前浏览器，不上传。换设备不会自动同步。</div>
+<div class="version">界面版本 v7 · 歌单备份</div>
+</main>
+<script src="parser.js?v=7"></script>
+<script src="app.js?v=7"></script>
+</body></html>

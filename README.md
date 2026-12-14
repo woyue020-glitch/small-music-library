@@ -18,6 +18,7 @@
 
 文档：
 
+- [DEPLOY.md](DEPLOY.md)：怎么部署到 Cloudflare Pages——结构、鉴权、准确的测试与 Wrangler 命令、部署后验证、回滚和常见失败。注意本项目是 Direct Upload，`git push` 不会更新网站。
 - [PLAN.md](PLAN.md)：独立结构、边界、接口、第一版范围、存储、测试和待决定事项。
 - [docs/FINDINGS-2026-12-13.md](docs/FINDINGS-2026-12-13.md)：上线状态、播放/搜索/链接解析测试、存储结论和未核实项。
 

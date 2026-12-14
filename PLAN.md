@@ -1,7 +1,7 @@
 # 小音乐库计划
 
-日期：2026-12-13  
-状态：计划稿。没有实现代码，没有 GitHub 远程，没有推送，没有 Cloudflare 资源或部署。
+日期：2026-12-13（原始计划稿）
+状态（2026-12-14 更新）：界面 v7 已上线 https://small-music-library.pages.dev/ ，代码在公开仓库 https://github.com/woyue020-glitch/small-music-library ，部署方法见 [DEPLOY.md](DEPLOY.md)。已实现的是静态 UI + Pages Functions（链接解析、聚合搜索），歌单与本地音频只存当前浏览器；下文的导入器、私有 R2、鉴权和跨设备同步仍是后续计划，没有实现。以下正文保留原始计划，其中「没有代码 / 不建远程 / 不部署」之类当时状态已被本行取代。
 
 ## 1. 一句话方案
 
